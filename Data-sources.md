@@ -8,7 +8,7 @@ The library requires two datasources:
 
 ## Recommended setup
 ### Imagery data
-The easiest way to setup the library is to use the map tiles provided by MapTiler. These tiles has been tested and work well globally with the library. To get setup:
+The easiest way to setup the library is to use the map tiles provided by MapTiler. These tiles have been tested and work well globally with the library. To get setup:
 
 1. [Click here](https://cloud.maptiler.com/account/?subscribe=flex&ref=procedural) to sign up for an account with MapTiler
 2. Obtain an API key from the [MapTiler dashboard](https://cloud.maptiler.com/account/keys/?ref=procedural)
