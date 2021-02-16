@@ -7,8 +7,27 @@ The library requires two datasources:
 * An elevation datasource. The data format is XYZ tiles of size 512px in png format
 
 ## Recommended setup
-### Imagery data
+
 The easiest way to setup the library is to use the map tiles provided by MapTiler. These tiles have been tested and work well globally with the library. To get setup:
+
+1. [Click here](https://cloud.maptiler.com/account/?subscribe=flex&ref=procedural) to sign up for an account with MapTiler
+2. Obtain an API key from the [MapTiler dashboard](https://cloud.maptiler.com/account/keys/?ref=procedural)
+
+With the Maptiler API key, you can construct the `datasource` definition as follows:
+
+```javascript
+// Configure datasources
+const datasource = {
+  provider: 'maptiler',
+  apiKey: MAPTILER_APIKEY
+};
+```
+
+## Custom datasource setup (advanced)
+
+You can also setup any tile source for elevation and imagery data. Here we will use Maptiler & NASADEM as examples.
+
+### Imagery data
 
 1. [Click here](https://cloud.maptiler.com/account/?subscribe=flex&ref=procedural) to sign up for an account with MapTiler
 2. Obtain an API key from the [MapTiler dashboard](https://cloud.maptiler.com/account/keys/?ref=procedural)
@@ -25,7 +44,10 @@ With these two API keys, you can construct the `datasource` definition as follow
 // Configure datasources
 const datasource = {
   elevation: {
-    apiKey: 'API_KEY_FROM_www.nasadem.xyz'
+    apiKey: 'API_KEY_FROM_www.nasadem.xyz',
+    attribution: '&copy;<a href="https://www.nasadem.xyz">nasadem.XYZ</a>',
+    pixelEncoding: 'nasadem', // or 'terrain-rgb', 'terrarium'
+    urlFormat: 'https://www.nasadem.xyz/api/v1/dem/{z}/{x}/{y}.png?key={apiKey}'
   },
   imagery: {
     apiKey: 'API_KEY_FROM_YOUR_IMAGERY_PROVIDER',
